@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard SITTA UT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div id="dashboardApp" v-cloak>
+        <header class="navbar">
+            <div class="nav-brand">
+                <img
+                    src="img/Logo UT.png"
+                    alt="Logo Universitas Terbuka"
+                    class="nav-logo"
+                >
+                <span>SITTA UT</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="active">Dashboard</a>
+                <a href="stok.html">Stok Bahan Ajar</a>
+                <a href="tracking.html">Tracking DO</a>
+            </nav>
+
+            <button class="logout-btn" @click="logout">
+                Logout
+            </button>
+        </header>
+
+        <main class="dashboard-container">
+            <section class="hero-card">
+                <span class="upgrade-tag">Update SITTA UT 2.0</span>
+
+                <h1>{{ greeting }}, {{ user ? user.nama : 'Pengguna' }}</h1>
+
+                <p>
+                    Dashboard ini merupakan pengembangan dari SITTA UT sebelumnya.
+                    Pada versi 2.0, pengelolaan stok bahan ajar dan tracking Delivery Order
+                    sudah menggunakan Vue.js agar tampilan lebih interaktif dan pengolahan
+                    data lebih dinamis.
+                </p>
+            </section>
+
+            <section class="stat-grid">
+                <article class="stat-card">
+                    <span>Total Stok Bahan Ajar</span>
+                    <strong>{{ totalStok }}</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Perlu Reorder</span>
+                    <strong>{{ totalReorder }}</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Data Tracking DO</span>
+                    <strong>{{ totalTracking }}</strong>
+                </article>
+            </section>
+
+            <section class="hero-card">
+                <h1>Informasi Pengembangan</h1>
+
+                <ul class="update-list">
+                    <li v-for="(item, index) in updateItems" :key="index">
+                        {{ item }}
+                    </li>
+                </ul>
+            </section>
+
+            <section class="menu-grid">
+                <article class="menu-card" onclick="location.href='stok.html'">
+                    <h2>Stok Bahan Ajar</h2>
+                    <p>
+                        Mengelola stok bahan ajar dengan fitur filter, sort, status stok,
+                        tambah data, dan edit data melalui pop-up.
+                    </p>
+                </article>
+
+                <article class="menu-card" onclick="location.href='tracking.html'">
+                    <h2>Tracking Delivery Order</h2>
+                    <p>
+                        Melakukan tracking DO, membuat nomor DO otomatis, memilih ekspedisi,
+                        memilih paket bahan ajar, dan menampilkan total harga otomatis.
+                    </p>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/dataBahanAjar.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/dashboard-app.js"></script>
+</body>
+</html>
